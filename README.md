@@ -8,3 +8,7 @@ Yeni fikirler 18.03.2026
 -yeni oyunlar eklensin
 -ana menü düzenlensin!!!!!
 -kupa yolu görseli
+
+
+createStoryCover("EMBER CROWN", "FANTASY")
+createStoryCover("CLOCKWORK HEIST", "MYSTERY"),
