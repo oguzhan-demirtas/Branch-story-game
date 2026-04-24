@@ -10,8 +10,24 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body data-likes-endpoint="data/story-likes.json">
-  <div class="cursor-dot"></div>
-  <div class="cursor-ring"></div>
+  <div class="cursor-shell" aria-hidden="true">
+    <span class="cursor-aura"></span>
+    <span class="cursor-ripple"></span>
+    <svg class="cursor-icon" viewBox="0 0 36 36" role="presentation">
+      <defs>
+        <linearGradient id="cursorBladeGradient" x1="2" y1="2" x2="26" y2="28" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#9ce3ff"></stop>
+          <stop offset="55%" stop-color="#f4d489"></stop>
+          <stop offset="100%" stop-color="#6c4720"></stop>
+        </linearGradient>
+      </defs>
+      <path class="cursor-blade" d="M4 4 22 10.5 16.9 15.7 25.9 24.8 23.8 26.9 14.7 17.8 9.5 22.9 4 4Z"></path>
+      <path class="cursor-rune" d="M7.7 7.8 17.6 11.3M14.6 14.6l8 8"></path>
+      <circle class="cursor-gem" cx="15.6" cy="14.8" r="1.4"></circle>
+    </svg>
+    <span class="cursor-spark cursor-spark-one"></span>
+    <span class="cursor-spark cursor-spark-two"></span>
+  </div>
   <canvas id="particle-canvas"></canvas>
 
   <div class="app-shell">
@@ -39,15 +55,15 @@
         </span>
         <span class="brand-copy">
           <strong>Oak Stories</strong>
-          <small>Premium branching adventures</small>
+          <small data-i18n="brand_tagline">Premium branching adventures</small>
         </span>
       </button>
 
       <nav class="top-nav" aria-label="Primary">
-        <button class="top-nav-link active-nav" type="button" data-target="home-screen" onclick="showScreen('home-screen')">Explore</button>
-        <button class="top-nav-link" type="button" data-target="spin-screen" onclick="openSpinScreen()">Daily Spin</button>
-        <button class="top-nav-link" type="button" data-target="market-screen" onclick="openShopModal()">Market</button>
-        <button class="top-nav-link" type="button" data-target="about-screen" onclick="showScreen('about-screen')">About</button>
+        <button class="top-nav-link active-nav" type="button" data-target="home-screen" onclick="showScreen('home-screen')" data-i18n="nav_explore">Explore</button>
+        <button class="top-nav-link" type="button" data-target="spin-screen" onclick="openSpinScreen()" data-i18n="nav_daily_spin">Daily Spin</button>
+        <button class="top-nav-link" type="button" data-target="market-screen" onclick="openShopModal()" data-i18n="nav_market">Market</button>
+        <button class="top-nav-link" type="button" data-target="about-screen" onclick="showScreen('about-screen')" data-i18n="nav_about">About</button>
       </nav>
 
       <div class="header-actions">
@@ -56,11 +72,11 @@
             <circle cx="11" cy="11" r="7"></circle>
             <path d="m20 20-3.5-3.5"></path>
           </svg>
-          <input id="search-input" type="text" placeholder="Search stories, moods, endings..." oninput="filterStories()" />
+          <input id="search-input" type="text" placeholder="Search stories, moods, endings..." data-i18n-placeholder="search_placeholder" oninput="filterStories()" />
         </label>
 
         <div class="resource-badge energy-badge">
-          <span class="resource-label">Energy</span>
+          <span class="resource-label" data-i18n="energy_label">Energy</span>
           <strong id="header-energy-count">20/20</strong>
         </div>
 
@@ -85,40 +101,40 @@
           <article class="spotlight-card" id="spotlight-card"></article>
 
           <aside class="hero-side">
-            <article class="hero-side-card">
-              <span class="panel-label">Rewards</span>
-              <h2>Daily Spin</h2>
-              <p>Unlock energy, diamonds, or an extra spin from a dedicated reward wheel.</p>
-              <button class="secondary-button" type="button" onclick="openSpinScreen()">Open Daily Spin</button>
-            </article>
+          <article class="hero-side-card">
+            <span class="panel-label" data-i18n="rewards_label">Rewards</span>
+            <h2 data-i18n="hero_daily_spin_title">Daily Spin</h2>
+            <p data-i18n="hero_daily_spin_copy">Unlock energy, diamonds, or an extra spin from a dedicated reward wheel.</p>
+            <button class="secondary-button" type="button" onclick="openSpinScreen()" data-i18n="hero_open_daily_spin">Open Daily Spin</button>
+          </article>
 
-            <article class="hero-side-card">
-              <span class="panel-label">Resources</span>
-              <h2>Market</h2>
-              <p>Spend diamonds on energy, browse future boosts, and keep the economy separate from discovery.</p>
-              <div class="side-metrics">
-                <div>
-                  <span>Diamonds</span>
-                  <strong id="home-diamond-count">0</strong>
-                </div>
-                <div>
-                  <span>Ready spin</span>
-                  <strong id="spin-badge">FREE</strong>
-                </div>
+          <article class="hero-side-card">
+            <span class="panel-label" data-i18n="resources_label">Resources</span>
+            <h2 data-i18n="hero_market_title">Market</h2>
+            <p data-i18n="hero_market_copy">Spend diamonds on energy, browse future boosts, and keep the economy separate from discovery.</p>
+            <div class="side-metrics">
+              <div>
+                <span data-i18n="diamonds_label">Diamonds</span>
+                <strong id="home-diamond-count">0</strong>
               </div>
-              <button class="secondary-button" type="button" onclick="openShopModal()">Enter Market</button>
-            </article>
-          </aside>
-        </section>
-
-        <section class="stories-section">
-          <div class="section-head">
-            <div>
-              <span class="panel-label">Story Library</span>
-              <h2>Top liked stories</h2>
+              <div>
+                <span data-i18n="ready_spin_label">Ready spin</span>
+                <strong id="spin-badge">FREE</strong>
+              </div>
             </div>
-            <p class="section-copy">Stories are ordered by like count descending. Search and category filters refine the list without breaking the ranking order.</p>
+            <button class="secondary-button" type="button" onclick="openShopModal()" data-i18n="hero_enter_market">Enter Market</button>
+          </article>
+        </aside>
+      </section>
+
+      <section class="stories-section">
+        <div class="section-head">
+          <div>
+            <span class="panel-label" data-i18n="story_library_label">Story Library</span>
+            <h2 data-i18n="top_liked_title">Top liked stories</h2>
           </div>
+          <p class="section-copy" data-i18n="top_liked_copy">Stories are ordered by like count descending. Search and category filters refine the list without breaking the ranking order.</p>
+        </div>
 
           <div class="category-filter-row" id="category-list">
             <button class="filter-chip active-chip" type="button" data-category="all" onclick="filterByCategory('all')">All</button>
@@ -131,14 +147,14 @@
           <div class="story-grid" id="story-grid"></div>
         </section>
 
-        <section class="coming-section">
-          <div class="section-head">
-            <div>
-              <span class="panel-label">Roadmap</span>
-              <h2>Coming soon</h2>
-            </div>
-            <p class="section-copy">Teasers use locked treatments, blurred visuals, and countdown-style copy so future drops feel exciting without overwhelming the live catalog.</p>
+      <section class="coming-section">
+        <div class="section-head">
+          <div>
+            <span class="panel-label" data-i18n="roadmap_label">Roadmap</span>
+            <h2 data-i18n="coming_soon_title">Coming soon</h2>
           </div>
+          <p class="section-copy" data-i18n="coming_soon_copy">Teasers use locked treatments, blurred visuals, and countdown-style copy so future drops feel exciting without overwhelming the live catalog.</p>
+        </div>
           <div class="coming-grid" id="coming-grid"></div>
         </section>
       </section>
@@ -147,45 +163,45 @@
         <div class="subpage-shell">
           <div class="subpage-head">
             <div>
-              <span class="panel-label">Vault</span>
-              <h1>Market</h1>
-              <p>Dark fantasy store layout with tabbed categories, glass cards, and premium resource treatments.</p>
+              <span class="panel-label" data-i18n="vault_label">Vault</span>
+              <h1 data-i18n="nav_market">Market</h1>
+              <p data-i18n="market_intro">Dark fantasy store layout with tabbed categories, glass cards, and premium resource treatments.</p>
             </div>
-            <button class="secondary-button" type="button" onclick="showScreen('home-screen')">Back to home</button>
+            <button class="secondary-button" type="button" onclick="showScreen('home-screen')" data-i18n="back_home">Back to home</button>
           </div>
 
           <div class="market-topline">
             <div class="market-balance">
-              <span>Available diamonds</span>
+              <span data-i18n="available_diamonds">Available diamonds</span>
               <strong id="market-diamond-count">0</strong>
             </div>
 
-            <div class="market-tabs" role="tablist" aria-label="Market categories">
-              <button class="market-tab active-market-tab" type="button" data-market-tab="energy" onclick="setMarketTab('energy')">Energy</button>
-              <button class="market-tab" type="button" data-market-tab="boosts" onclick="setMarketTab('boosts')">Boosts</button>
-              <button class="market-tab" type="button" data-market-tab="premium" onclick="setMarketTab('premium')">Premium</button>
-              <button class="market-tab" type="button" data-market-tab="misc" onclick="setMarketTab('misc')">Misc</button>
+            <div class="market-tabs" role="tablist" aria-label="Market categories" data-i18n-aria-label="market_categories_aria">
+              <button class="market-tab active-market-tab" type="button" data-market-tab="energy" onclick="setMarketTab('energy')" data-i18n="market_tab_energy">Energy</button>
+              <button class="market-tab" type="button" data-market-tab="boosts" onclick="setMarketTab('boosts')" data-i18n="market_tab_boosts">Boosts</button>
+              <button class="market-tab" type="button" data-market-tab="premium" onclick="setMarketTab('premium')" data-i18n="market_tab_premium">Premium</button>
+              <button class="market-tab" type="button" data-market-tab="misc" onclick="setMarketTab('misc')" data-i18n="market_tab_misc">Misc</button>
             </div>
           </div>
 
           <section class="market-group active-market-group" data-market-group="energy">
             <div class="section-head">
               <div>
-                <span class="panel-label">Energy</span>
-                <h2>Refill the run</h2>
+                <span class="panel-label" data-i18n="energy_label">Energy</span>
+                <h2 data-i18n="energy_section_title">Refill the run</h2>
               </div>
-              <p class="section-copy">Starter, best value, and shortcut choices are separated clearly so price, value, and action are obvious at a glance.</p>
+              <p class="section-copy" data-i18n="energy_section_copy">Starter, best value, and shortcut choices are separated clearly so price, value, and action are obvious at a glance.</p>
             </div>
 
             <div class="market-grid">
               <button class="store-card" type="button" onclick="buyEnergyWithDiamonds(5, 20)">
-                <span class="store-badge">Starter Pack</span>
+                <span class="store-badge" data-i18n="starter_pack">Starter Pack</span>
                 <div class="store-card-body">
                   <div class="store-copy">
                     <h3>5 Energy</h3>
-                    <p>Fast refill for one more story session.</p>
+                    <p data-i18n="energy_5_copy">Fast refill for one more story session.</p>
                     <div class="store-price">
-                      <span>20 diamonds</span>
+                      <span data-i18n="diamonds_cost_20">20 diamonds</span>
                     </div>
                   </div>
                   <div class="market-visual potion amber" aria-hidden="true">
@@ -199,13 +215,13 @@
               </button>
 
               <button class="store-card highlighted-card" type="button" onclick="buyEnergyWithDiamonds(10, 35)">
-                <span class="store-badge best-badge">Best Value</span>
+                <span class="store-badge best-badge" data-i18n="best_value">Best Value</span>
                 <div class="store-card-body">
                   <div class="store-copy">
                     <h3>10 Energy</h3>
-                    <p>Better for longer sessions.</p>
+                    <p data-i18n="energy_10_copy">Better for longer sessions.</p>
                     <div class="store-price">
-                      <span>35 diamonds</span>
+                      <span data-i18n="diamonds_cost_35">35 diamonds</span>
                     </div>
                   </div>
                   <div class="market-visual potion emerald" aria-hidden="true">
@@ -219,13 +235,13 @@
               </button>
 
               <button class="store-card shortcut-card" type="button" onclick="openSpinScreen()">
-                <span class="store-badge">Daily Spin Shortcut</span>
+                <span class="store-badge" data-i18n="daily_spin_shortcut">Daily Spin Shortcut</span>
                 <div class="store-card-body">
                   <div class="store-copy">
-                    <h3>Go to Daily Spin</h3>
-                    <p>Use free rewards before spending diamonds.</p>
+                    <h3 data-i18n="go_to_daily_spin">Go to Daily Spin</h3>
+                    <p data-i18n="daily_spin_shortcut_copy">Use free rewards before spending diamonds.</p>
                     <div class="store-price free-price">
-                      <span>FREE</span>
+                      <span data-i18n="free_label">FREE</span>
                     </div>
                   </div>
                   <div class="market-visual mini-wheel-visual" aria-hidden="true">
@@ -241,21 +257,21 @@
           <section class="market-group" data-market-group="boosts">
             <div class="section-head">
               <div>
-                <span class="panel-label">Boosts</span>
-                <h2>Locked utility slots</h2>
+                <span class="panel-label" data-i18n="boosts_label">Boosts</span>
+                <h2 data-i18n="boosts_title">Locked utility slots</h2>
               </div>
-              <p class="section-copy">Every locked card is dimmed, slightly blurred, and bordered with a restrained glow to hint at future value without looking unfinished.</p>
+              <p class="section-copy" data-i18n="boosts_copy">Every locked card is dimmed, slightly blurred, and bordered with a restrained glow to hint at future value without looking unfinished.</p>
             </div>
 
             <div class="market-grid">
               <article class="store-card locked-card">
-                <span class="store-badge muted-badge">Locked</span>
+                <span class="store-badge muted-badge" data-i18n="locked">Locked</span>
                 <div class="store-card-body">
                   <div class="store-copy">
-                    <h3>Choice Saver</h3>
-                    <p>Placeholder card for future utility like undo, retry, or branch protection.</p>
+                    <h3 data-i18n="choice_saver">Choice Saver</h3>
+                    <p data-i18n="choice_saver_copy">Placeholder card for future utility like undo, retry, or branch protection.</p>
                     <div class="store-price muted-price">
-                      <span>Locked</span>
+                      <span data-i18n="locked">Locked</span>
                     </div>
                   </div>
                   <div class="market-visual locked-emblem chest-emblem" aria-hidden="true"></div>
@@ -263,13 +279,13 @@
               </article>
 
               <article class="store-card locked-card">
-                <span class="store-badge muted-badge">Locked</span>
+                <span class="store-badge muted-badge" data-i18n="locked">Locked</span>
                 <div class="store-card-body">
                   <div class="store-copy">
-                    <h3>Night Event Pack</h3>
-                    <p>Reserved for time-limited bundles, event rewards, or premium story nights.</p>
+                    <h3 data-i18n="night_event_pack">Night Event Pack</h3>
+                    <p data-i18n="night_event_pack_copy">Reserved for time-limited bundles, event rewards, or premium story nights.</p>
                     <div class="store-price muted-price">
-                      <span>Locked</span>
+                      <span data-i18n="locked">Locked</span>
                     </div>
                   </div>
                   <div class="market-visual locked-emblem lantern-emblem" aria-hidden="true"></div>
@@ -277,13 +293,13 @@
               </article>
 
               <article class="store-card locked-card">
-                <span class="store-badge muted-badge">Locked</span>
+                <span class="store-badge muted-badge" data-i18n="locked">Locked</span>
                 <div class="store-card-body">
                   <div class="store-copy">
-                    <h3>Creator Support</h3>
-                    <p>Reserved for future premium support rewards or cosmetic creator bundles.</p>
+                    <h3 data-i18n="creator_support">Creator Support</h3>
+                    <p data-i18n="creator_support_copy">Reserved for future premium support rewards or cosmetic creator bundles.</p>
                     <div class="store-price muted-price">
-                      <span>Locked</span>
+                      <span data-i18n="locked">Locked</span>
                     </div>
                   </div>
                   <div class="market-visual locked-emblem crystal-emblem" aria-hidden="true"></div>
@@ -295,26 +311,26 @@
           <section class="market-group" data-market-group="premium">
             <div class="section-head">
               <div>
-                <span class="panel-label">Premium</span>
-                <h2>Reserved premium lane</h2>
+                <span class="panel-label" data-i18n="premium_label">Premium</span>
+                <h2 data-i18n="premium_title">Reserved premium lane</h2>
               </div>
-              <p class="section-copy">Scaffolded for future subscriber perks, collector bundles, or season drops.</p>
+              <p class="section-copy" data-i18n="premium_copy">Scaffolded for future subscriber perks, collector bundles, or season drops.</p>
             </div>
 
             <div class="market-grid compact-market-grid">
               <article class="store-card locked-card compact-card">
-                <span class="store-badge muted-badge">Locked</span>
+                <span class="store-badge muted-badge" data-i18n="locked">Locked</span>
                 <div class="store-copy">
-                  <h3>Season Pass</h3>
-                  <p>Future long-form premium progression slot.</p>
+                  <h3 data-i18n="season_pass">Season Pass</h3>
+                  <p data-i18n="season_pass_copy">Future long-form premium progression slot.</p>
                 </div>
               </article>
 
               <article class="store-card locked-card compact-card">
-                <span class="store-badge muted-badge">Locked</span>
+                <span class="store-badge muted-badge" data-i18n="locked">Locked</span>
                 <div class="store-copy">
-                  <h3>Collector Bundle</h3>
-                  <p>Reserved for premium cosmetic or story bundle offers.</p>
+                  <h3 data-i18n="collector_bundle">Collector Bundle</h3>
+                  <p data-i18n="collector_bundle_copy">Reserved for premium cosmetic or story bundle offers.</p>
                 </div>
               </article>
             </div>
@@ -323,26 +339,26 @@
           <section class="market-group" data-market-group="misc">
             <div class="section-head">
               <div>
-                <span class="panel-label">Misc</span>
-                <h2>Flexible utility shelf</h2>
+                <span class="panel-label" data-i18n="misc_label">Misc</span>
+                <h2 data-i18n="misc_title">Flexible utility shelf</h2>
               </div>
-              <p class="section-copy">A flexible space for future event keys, temporary currencies, or limited utilities.</p>
+              <p class="section-copy" data-i18n="misc_copy">A flexible space for future event keys, temporary currencies, or limited utilities.</p>
             </div>
 
             <div class="market-grid compact-market-grid">
               <article class="store-card locked-card compact-card">
-                <span class="store-badge muted-badge">Locked</span>
+                <span class="store-badge muted-badge" data-i18n="locked">Locked</span>
                 <div class="store-copy">
-                  <h3>Event Key</h3>
-                  <p>Reserved for seasonal access tokens.</p>
+                  <h3 data-i18n="event_key">Event Key</h3>
+                  <p data-i18n="event_key_copy">Reserved for seasonal access tokens.</p>
                 </div>
               </article>
 
               <article class="store-card locked-card compact-card">
-                <span class="store-badge muted-badge">Locked</span>
+                <span class="store-badge muted-badge" data-i18n="locked">Locked</span>
                 <div class="store-copy">
-                  <h3>Vault Cache</h3>
-                  <p>Reserved for future rotating store experiments.</p>
+                  <h3 data-i18n="vault_cache">Vault Cache</h3>
+                  <p data-i18n="vault_cache_copy">Reserved for future rotating store experiments.</p>
                 </div>
               </article>
             </div>
@@ -354,11 +370,11 @@
         <div class="subpage-shell">
           <div class="subpage-head">
             <div>
-              <span class="panel-label">Rewards</span>
-              <h1>Daily Spin</h1>
-              <p>Spin the wheel for energy, diamonds, or an extra chance. The center button is the main action and the legend stays visible for quick value scanning.</p>
+              <span class="panel-label" data-i18n="rewards_label">Rewards</span>
+              <h1 data-i18n="nav_daily_spin">Daily Spin</h1>
+              <p data-i18n="spin_intro">Spin the wheel for energy, diamonds, or an extra chance. The center button is the main action and the legend stays visible for quick value scanning.</p>
             </div>
-            <button class="secondary-button" type="button" onclick="showScreen('home-screen')">Back to home</button>
+            <button class="secondary-button" type="button" onclick="showScreen('home-screen')" data-i18n="back_home">Back to home</button>
           </div>
 
           <div class="spin-layout">
@@ -366,75 +382,75 @@
               <div class="spin-wheel-shell">
                 <div class="wheel-pointer" aria-hidden="true"></div>
                 <canvas id="spin-wheel" width="520" height="520"></canvas>
-                <button class="spin-core-button" id="spin-core-btn" type="button" onclick="doSpin()">SPIN</button>
+                <button class="spin-core-button" id="spin-core-btn" type="button" onclick="doSpin()" data-i18n="spin_core">SPIN</button>
               </div>
 
               <div class="spin-action-bar">
                 <div class="spin-status-block">
-                  <span class="spin-status-label">Status</span>
+                  <span class="spin-status-label" data-i18n="spin_status_label">Status</span>
                   <p id="spin-status">Your free daily spin is ready.</p>
                 </div>
                 <div class="spin-action-buttons">
                   <div class="spin-ready-badge" id="spin-ready-label">FREE SPIN</div>
-                  <button class="watch-ad-button hidden" id="watch-ad-btn" type="button" onclick="watchAd()">Watch Ad</button>
+                  <button class="watch-ad-button hidden" id="watch-ad-btn" type="button" onclick="watchAd()" data-i18n="watch_ad">Watch Ad</button>
                 </div>
               </div>
             </div>
 
             <aside class="reward-panel">
               <div class="reward-panel-head">
-                <span class="panel-label">Reward legend</span>
-                <h2>Possible rewards</h2>
+                <span class="panel-label" data-i18n="reward_legend_label">Reward legend</span>
+                <h2 data-i18n="reward_legend_title">Possible rewards</h2>
               </div>
 
               <div class="reward-list">
                 <article class="reward-item">
                   <span class="reward-icon reward-energy">1</span>
                   <div>
-                    <strong>1 Energy</strong>
-                    <p>Quick refill for one extra chapter.</p>
+                    <strong data-i18n="reward_energy_1_title">1 Energy</strong>
+                    <p data-i18n="reward_energy_1_copy">Quick refill for one extra chapter.</p>
                   </div>
                 </article>
                 <article class="reward-item">
                   <span class="reward-icon reward-energy">2</span>
                   <div>
-                    <strong>2 Energy</strong>
-                    <p>Balanced reward for a longer session.</p>
+                    <strong data-i18n="reward_energy_2_title">2 Energy</strong>
+                    <p data-i18n="reward_energy_2_copy">Balanced reward for a longer session.</p>
                   </div>
                 </article>
                 <article class="reward-item">
                   <span class="reward-icon reward-energy">3</span>
                   <div>
-                    <strong>3 Energy</strong>
-                    <p>High-value refill.</p>
+                    <strong data-i18n="reward_energy_3_title">3 Energy</strong>
+                    <p data-i18n="reward_energy_3_copy">High-value refill.</p>
                   </div>
                 </article>
                 <article class="reward-item">
                   <span class="reward-icon reward-diamond">10</span>
                   <div>
-                    <strong>10 Diamonds</strong>
-                    <p>Small market boost.</p>
+                    <strong data-i18n="reward_diamonds_10_title">10 Diamonds</strong>
+                    <p data-i18n="reward_diamonds_10_copy">Small market boost.</p>
                   </div>
                 </article>
                 <article class="reward-item">
                   <span class="reward-icon reward-diamond">25</span>
                   <div>
-                    <strong>25 Diamonds</strong>
-                    <p>Strong value for energy purchases.</p>
+                    <strong data-i18n="reward_diamonds_25_title">25 Diamonds</strong>
+                    <p data-i18n="reward_diamonds_25_copy">Strong value for energy purchases.</p>
                   </div>
                 </article>
                 <article class="reward-item reward-item-highlight">
                   <span class="reward-icon reward-spin">∞</span>
                   <div>
-                    <strong>Extra Spin</strong>
-                    <p>Rare reward that reopens the wheel.</p>
+                    <strong data-i18n="reward_extra_spin_title">Extra Spin</strong>
+                    <p data-i18n="reward_extra_spin_copy">Rare reward that reopens the wheel.</p>
                   </div>
                 </article>
                 <article class="reward-item">
                   <span class="reward-icon reward-empty">0</span>
                   <div>
-                    <strong>Empty</strong>
-                    <p>No reward this time.</p>
+                    <strong data-i18n="reward_empty_title">Empty</strong>
+                    <p data-i18n="reward_empty_copy">No reward this time.</p>
                   </div>
                 </article>
               </div>
@@ -445,7 +461,7 @@
             <div class="win-popup-inner">
               <div class="win-icon" id="win-icon"></div>
               <div class="win-text" id="win-text"></div>
-              <button class="secondary-button" type="button" onclick="closeWinPopup()">Close</button>
+              <button class="secondary-button" type="button" onclick="closeWinPopup()" data-i18n="close">Close</button>
             </div>
           </div>
         </div>
@@ -455,29 +471,29 @@
         <div class="subpage-shell">
           <div class="subpage-head">
             <div>
-              <span class="panel-label">About</span>
-              <h1>About Oak Stories</h1>
-              <p>A structured brand page that stays complete even while future content is still being added.</p>
+              <span class="panel-label" data-i18n="nav_about">About</span>
+              <h1 data-i18n="about_title">About Oak Stories</h1>
+              <p data-i18n="about_intro">A structured brand page that stays complete even while future content is still being added.</p>
             </div>
-            <button class="secondary-button" type="button" onclick="showScreen('home-screen')">Back to home</button>
+            <button class="secondary-button" type="button" onclick="showScreen('home-screen')" data-i18n="back_home">Back to home</button>
           </div>
 
           <div class="about-grid">
             <article class="about-card">
-              <span class="panel-label">Site goals</span>
-              <h2>Choice-led discovery</h2>
-              <p>Oak Stories aims to feel like a premium narrative game hub where discovery, economy, and rewards all support the reading flow instead of competing with it.</p>
+              <span class="panel-label" data-i18n="site_goals_label">Site goals</span>
+              <h2 data-i18n="site_goals_title">Choice-led discovery</h2>
+              <p data-i18n="site_goals_copy">Oak Stories aims to feel like a premium narrative game hub where discovery, economy, and rewards all support the reading flow instead of competing with it.</p>
             </article>
 
             <article class="about-card">
-              <span class="panel-label">Credits</span>
-              <h2>Created by O&#287;uzhan and Atacan</h2>
-              <p>This section is ready for founder bios, mission copy, or a short project origin story.</p>
+              <span class="panel-label" data-i18n="credits_label">Credits</span>
+              <h2 data-i18n="credits_title">Created by O&#287;uzhan and Atacan</h2>
+              <p data-i18n="credits_copy">This section is ready for founder bios, mission copy, or a short project origin story.</p>
             </article>
 
             <article class="about-card">
-              <span class="panel-label">Social</span>
-              <h2>Community links</h2>
+              <span class="panel-label" data-i18n="social_label">Social</span>
+              <h2 data-i18n="social_title">Community links</h2>
               <div class="social-grid">
                 <a href="#" class="social-link">Instagram</a>
                 <a href="#" class="social-link">X / Twitter</a>
@@ -487,9 +503,9 @@
             </article>
 
             <article class="about-card">
-              <span class="panel-label">Placeholder</span>
-              <h2>Future updates</h2>
-              <p>Reserved for roadmap notes, editorial process, or creator program information.</p>
+              <span class="panel-label" data-i18n="placeholder_label">Placeholder</span>
+              <h2 data-i18n="future_updates_title">Future updates</h2>
+              <p data-i18n="future_updates_copy">Reserved for roadmap notes, editorial process, or creator program information.</p>
             </article>
           </div>
         </div>
@@ -497,42 +513,52 @@
 
       <section id="story-detail-screen" class="page">
         <div class="subpage-shell">
-          <button class="secondary-button" type="button" onclick="goHome()">Back to home</button>
+          <button class="secondary-button" type="button" onclick="goHome()" data-i18n="back_home">Back to home</button>
           <div class="detail-card">
-            <div class="detail-cover-wrap">
-              <img id="detail-image" src="" alt="Story cover" />
+            <div class="detail-brief-column">
+              <div class="detail-cover-wrap">
+                <img id="detail-image" src="" alt="Story cover" />
+              </div>
+              <div class="detail-info">
+                <span id="detail-category" class="detail-badge"></span>
+                <h1 id="detail-title"></h1>
+                <p id="detail-description"></p>
+                <div class="detail-meta-row">
+                  <span class="detail-pill" id="detail-likes">0 likes</span>
+                  <span class="detail-pill" id="energy-cost-text">Costs 3 Energy</span>
+                </div>
+                <div class="detail-story-block">
+                  <span class="panel-label" data-i18n="detail_overview_label">Overview</span>
+                  <p id="detail-overview" class="detail-overview"></p>
+                </div>
+              </div>
             </div>
-            <div class="detail-info">
-              <span id="detail-category" class="detail-badge"></span>
-              <h1 id="detail-title"></h1>
-              <p id="detail-description"></p>
-              <div class="detail-meta-row">
-                <span class="detail-pill" id="detail-likes">0 likes</span>
-                <span class="detail-pill" id="energy-cost-text">Costs 3 Energy</span>
-              </div>
-              <div class="detail-story-block">
-                <span class="panel-label">Overview</span>
-                <p id="detail-overview" class="detail-overview"></p>
-              </div>
+            <aside class="detail-showcase-column">
               <div class="detail-characters-block">
                 <div class="detail-characters-head">
-                  <span class="panel-label">Main characters</span>
-                  <span class="detail-characters-note">Portrait slots are ready for future art.</span>
+                  <div>
+                    <span class="panel-label" data-i18n="character_showcase_label">Character showcase</span>
+                    <p class="detail-characters-note" id="detail-characters-note" data-i18n="character_showcase_note">All playable characters are visible before you start.</p>
+                  </div>
+                  <span class="detail-characters-hint" data-i18n="character_showcase_hint">Tap a card to open its future info slot.</span>
                 </div>
                 <div class="detail-characters-grid" id="detail-characters"></div>
               </div>
-              <div id="energy-warning" class="energy-warning hidden">
-                Not enough energy. Refills in <span id="warning-timer"></span>
+              <div class="detail-action-stack">
+                <div id="energy-warning" class="energy-warning hidden">
+                  <span id="warning-prefix" data-i18n="energy_warning_prefix">Not enough energy. Refills in</span>
+                  <span id="warning-timer"></span>
+                </div>
+                <button onclick="startGame()" class="story-action-button detail-play-button" id="play-btn" type="button" data-i18n="play_story">Play</button>
               </div>
-              <button onclick="startGame()" class="story-action-button" id="play-btn" type="button">Open story</button>
-            </div>
+            </aside>
           </div>
         </div>
       </section>
 
       <section id="match-screen" class="page">
         <div class="subpage-shell">
-          <button class="secondary-button" type="button" onclick="goHome()">Back to menu</button>
+          <button class="secondary-button" type="button" onclick="goHome()" data-i18n="back_menu">Back to menu</button>
           <h2 id="round-title" class="round-title"></h2>
           <div class="match">
             <button class="choice-card" type="button" onclick="selectWinner(0)">
@@ -550,11 +576,11 @@
 
       <section id="result-screen" class="page">
         <div class="subpage-shell result-shell">
-          <button class="secondary-button" type="button" onclick="goHome()">Back to menu</button>
-          <h1>Your Final Choice</h1>
+          <button class="secondary-button" type="button" onclick="goHome()" data-i18n="back_menu">Back to menu</button>
+          <h1 data-i18n="final_choice_title">Your Final Choice</h1>
           <img id="winner-img" src="" alt="Winner" />
           <h2 id="winner-name"></h2>
-          <button class="story-action-button" type="button" onclick="playAgain()">Play Again</button>
+          <button class="story-action-button" type="button" onclick="playAgain()" data-i18n="play_again">Play Again</button>
         </div>
       </section>
     </main>
